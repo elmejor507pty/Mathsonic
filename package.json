@@ -13,18 +13,23 @@
   "author": "Axor Studio",
   "license": "ISC",
   "type": "commonjs",
+  "dependencies": {
+    "electron-updater": "^6.8.11"
+  },
   "devDependencies": {
     "electron": "^45.7.0",
-    "electron-builder": "^26.18.0",
-    "electron-updater": "^6.8.11"
+    "electron-builder": "^26.18.0"
   },
   "build": {
     "appId": "com.axorstudio.mathsonic",
     "productName": "MathSonic",
     "publish": {
       "provider": "github",
-      "owner": "joram",
-      "repo": "mathsonic"
+      "owner": "elmejor507pty",
+      "repo": "Mathsonic"
+    },
+    "directories": {
+      "output": "dist-build"
     },
     "files": [
       "index.html",
