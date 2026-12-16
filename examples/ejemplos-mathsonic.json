@@ -1,0 +1,77 @@
+{
+  "ejemplos": [
+    {
+      "name": "Onda seno simple",
+      "equation": "sin(x)",
+      "mode": "onda",
+      "dur": 4,
+      "base": 220,
+      "fmin": 110,
+      "fmax": 880
+    },
+    {
+      "name": "Onda cuadrada con armónicos",
+      "equation": "abs(sin(x)) + 0.5*sin(2*x) + 0.25*sin(3*x) + 0.125*sin(4*x)",
+      "mode": "onda",
+      "dur": 4,
+      "base": 220,
+      "fmin": 110,
+      "fmax": 880
+    },
+    {
+      "name": "Evolución exponencial",
+      "equation": "exp(-x/2)*sin(3*x)",
+      "mode": "onda",
+      "dur": 4,
+      "base": 330,
+      "fmin": 110,
+      "fmax": 880
+    },
+    {
+      "name": "Patrón por tramos",
+      "equation": "piecewise(x<1, 1, x<2, 0, x<3, 0.5, 0)",
+      "mode": "onda",
+      "dur": 4,
+      "base": 110,
+      "fmin": 110,
+      "fmax": 880
+    },
+    {
+      "name": "Onda triangular",
+      "equation": "abs(2*(x % 1) - 1)",
+      "mode": "onda",
+      "dur": 4,
+      "base": 220,
+      "fmin": 110,
+      "fmax": 880
+    },
+    {
+      "name": "Síntesis aditiva rica",
+      "equation": "0.4*sin(x) + 0.25*sin(2*x) + 0.15*sin(3*x) + 0.1*sin(4*x)",
+      "mode": "onda",
+      "dur": 4,
+      "base": 110,
+      "fmin": 110,
+      "fmax": 880
+    },
+    {
+      "name": "Secuencia ascendente (melodía)",
+      "equation": "sin(x * 2*pi/4) * (1.5 - cos(x*4)/2)",
+      "mode": "melodico",
+      "dur": 4,
+      "base": 220,
+      "fmin": 110,
+      "fmax": 880,
+      "scale": "mayor"
+    },
+    {
+      "name": "Eco simulado",
+      "equation": "sin(x) + 0.3*sin(x-2) + 0.1*sin(x-4)",
+      "mode": "onda",
+      "dur": 4,
+      "base": 220,
+      "fmin": 110,
+      "fmax": 880
+    }
+  ]
+}

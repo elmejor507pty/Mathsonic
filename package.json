@@ -1,0 +1,42 @@
+{
+  "name": "mathsonic",
+  "version": "1.0.0",
+  "description": "Aplicación de composición musical basada en matemáticas",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "test": "node tests/test-matematico.js",
+    "build": "electron-builder",
+    "build:publish": "electron-builder --config helpers.setAsUpToDate"
+  },
+  "keywords": [],
+  "author": "Axor Studio",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "electron": "^45.7.0",
+    "electron-builder": "^26.18.0",
+    "electron-updater": "^6.8.11"
+  },
+  "build": {
+    "appId": "com.axorstudio.mathsonic",
+    "productName": "MathSonic",
+    "publish": {
+      "provider": "github",
+      "owner": "joram",
+      "repo": "mathsonic"
+    },
+    "files": [
+      "index.html",
+      "src/**/*",
+      "main.js",
+      "preload.js",
+      "package.json",
+      "examples/**/*.md",
+      "LEEME.txt"
+    ],
+    "win": {
+      "target": "nsis"
+    }
+  }
+}

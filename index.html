@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MathSonic · Axor Studio</title>
+<style>
+:root{--bg:#0f1226;--panel:#171b38;--line:#2a3060;--txt:#e8ebff;--mut:#9aa3d6;--cur:#3ee0cf;--raw:#ffb347;--err:#ff7a8a;--ok:#8be28b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);font:15px/1.45 "Segoe UI",system-ui,sans-serif}
+header{display:flex;align-items:baseline;gap:14px;padding:14px 22px;border-bottom:1px solid var(--line)}
+header h1{margin:0;font-size:24px;letter-spacing:.5px}header span{color:var(--mut)}
+main{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(300px,1fr);gap:16px;padding:16px 22px}
+@media(max-width:900px){main{grid-template-columns:1fr}}
+section{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px}
+h2{margin:0 0 10px;font-size:16px}.col{display:flex;flex-direction:column;gap:16px;min-width:0}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+button,select,input,textarea{font:inherit;color:var(--txt);background:#10142e;border:1px solid var(--line);border-radius:7px;padding:7px 10px}
+button{cursor:pointer}button:hover{border-color:var(--cur)}button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid var(--cur)}
+.modes button{padding:14px;font-size:16px}.modes button[aria-pressed=true]{background:var(--cur);color:#06231f;border-color:var(--cur);font-weight:600}
+#cv{width:100%;height:420px;display:block;background:#0b0e22;border:1px solid var(--line);border-radius:8px;touch-action:none;cursor:crosshair}
+textarea{width:100%;min-height:78px;font-family:Consolas,monospace;resize:vertical;margin-top:10px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}.row label{color:var(--mut);font-size:13px;display:flex;align-items:center;gap:5px}
+.row input{width:74px}.msg{margin-top:8px;font-size:14px;min-height:20px}.err{color:var(--err)}.warn{color:var(--raw)}.good{color:var(--ok)}.mut{color:var(--mut)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.grid2 label{display:flex;flex-direction:column;font-size:13px;color:var(--mut);gap:3px}.grid2 input,.grid2 select{width:100%}
+ul{list-style:none;margin:0;padding:0}li.item{border-top:1px solid var(--line);padding:8px 0}li.item b{display:block}li.item button{padding:3px 8px;font-size:13px;margin:4px 4px 0 0}
+.soon{color:var(--mut);font-size:13px}
+</style></head><body>
+<header><h1>MathSonic</h1><span>Composición musical con matemáticas · v1.0 · Axor Studio</span></header>
+<main>
+<div class="col"><section>
+  <div class="modes"><button id="mDraw" aria-pressed="false">Dibujar una gráfica</button><button id="mEq" aria-pressed="true">Escribir una ecuación</button></div>
+  <canvas id="cv" aria-label="Plano cartesiano"></canvas>
+  <div class="row"><label>x mín <input id="xmin" type="number" step="any"></label><label>x máx <input id="xmax" type="number" step="any"></label>
+    <label>y mín <input id="ymin" type="number" step="any"></label><label>y máx <input id="ymax" type="number" step="any"></label>
+    <button id="applyView">Aplicar vista</button><button id="clear">Limpiar</button></div>
+  <div class="mut" style="font-size:13px;margin-top:6px">En modo dibujo: arrastra con ratón, dedo o lápiz (cada trazo nuevo reemplaza al anterior). Rueda del ratón: acercar / alejar.</div>
+  <textarea id="eq" spellcheck="false" placeholder="Escribe aquí tu ecuación, por ejemplo: sin(x)   o   piecewise(x<0, x^2, sin(x))"></textarea>
+  <div id="eqMsg" class="msg"></div><div id="rep" class="msg"></div>
+</section></div>
+<div class="col">
+<section><h2>Sonido</h2><div class="grid2">
+  <label>Interpretación<select id="sMode"><option value="onda">Forma de onda</option><option value="melodico">Melodía</option></select></label>
+  <label>Duración (s)<input id="sDur" type="number" min="0.5" max="30" step="0.5" value="4"></label>
+  <label>Frecuencia base (Hz)<input id="sBase" type="number" min="20" max="2000" value="220"></label>
+  <label>Escala (melodía)<select id="sScale"><option value="continua">Continua</option><option value="cromatica">Cromática</option><option value="mayor">Mayor (Do)</option><option value="menor">Menor (Do)</option><option value="pentatonica">Pentatónica (Do)</option></select></label>
+  <label>Frecuencia mínima (Hz)<input id="sFmin" type="number" min="20" value="110"></label>
+  <label>Frecuencia máxima (Hz)<input id="sFmax" type="number" max="8000" value="880"></label></div>
+  <div class="row"><button id="play">▶ Reproducir</button><button id="stop">■ Detener</button><button id="wav">Exportar WAV</button></div><div id="sMsg" class="msg"></div></section>
+<section><h2>Biblioteca</h2><div class="row" style="margin-top:0"><input id="pName" placeholder="Nombre de la creación" style="flex:1;min-width:140px"><button id="save">Guardar</button><button id="loadExamples" title="Cargar ejemplos de prueba" style="background:var(--cur);border-color:var(--cur);color:#06231f;font-weight:600">♪ Ejemplos</button></div>
+  <div class="row"><label>Importar proyecto <input id="imp" type="file" accept=".json,.mathsonic" style="width:auto"></label></div><div id="libMsg" class="msg"></div><ul id="lib"></ul></section>
+<section><h2>Próximamente</h2><div class="soon">Composición con varias pistas, mezclador, efectos (reverb, eco, filtros), funciones paramétricas, exportar audio MP3, tutorial interactivo.</div></section>
+</div></main>
+
+<!-- Modal de actualización -->
+<div id="updateModal" style="display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.7);align-items:center;justify-content:center;z-index:1000">
+  <div style="background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:20px;max-width:400px;width:90%;text-align:center">
+    <h3 style="margin:0 0 15px;color:var(--txt)">Actualización disponible</h3>
+    <p id="updateMsg" style="color:var(--mut);margin:0 0 20px">Se ha encontrado una nueva versión.</p>
+    <div style="display:flex;gap:10px;justify-content:center">
+      <button id="skipUpdate" style="background:#10142e;border:1px solid var(--line);color:var(--txt)">Más tarde</button>
+      <button id="installUpdate" style="background:var(--cur);border:1px solid var(--cur);color:#06231f;font-weight:600">Instalar ahora</button>
+    </div>
+  </div>
+</div>
+<script src="src/math-engine/motor-matematico.js"></script>
+<script src="src/audio-engine/motor-audio.js"></script>
+<script src="src/app/app.js"></script>
+</body></html>
