@@ -510,12 +510,33 @@ function loadExample(name) {
 }
 
 function showExamples() {
-  const choices = EXAMPLES.map(e => e.name).join('\n');
-  const name = prompt('Selecciona un ejemplo:\n\n' + choices, EXAMPLES[0].name);
-  if (name && EXAMPLES.some(e => e.name === name)) {
-    loadExample(name);
+  const modal = $('examplesModal');
+  const list = $('examplesList');
+  list.innerHTML = '';
+
+  for (const ex of EXAMPLES) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.style.cssText = 'text-align:left;background:#10142e;border:1px solid var(--line);border-radius:7px;padding:10px 12px;cursor:pointer;color:var(--txt)';
+    b.textContent = '♪ ' + ex.name;
+    const sub = document.createElement('div');
+    sub.style.cssText = 'color:var(--mut);font-size:12px;margin-top:2px';
+    sub.textContent = ex.equation;
+    b.appendChild(sub);
+    b.onclick = () => {
+      loadExample(ex.name);
+      modal.style.display = 'none';
+    };
+    list.appendChild(b);
   }
+
+  modal.style.display = 'flex';
 }
+
+$('closeExamples').onclick = () => { $('examplesModal').style.display = 'none'; };
+$('examplesModal').addEventListener('click', (e) => {
+  if (e.target === $('examplesModal')) $('examplesModal').style.display = 'none';
+});
 
 $('loadExamples').onclick = showExamples;
 

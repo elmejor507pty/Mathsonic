@@ -25,15 +25,19 @@ function createWindow() {
 
   // Mensajes de actualización
   win.webContents.on('did-finish-load', () => {
-    autoUpdater.notify(win.webContents);
+    // Se comprueba al iniciar la app (ver app.whenReady)
   });
 }
 
 app.whenReady().then(() => {
   createWindow();
 
-  // Verificar actualizaciones al iniciar
-  autoUpdater.checkForUpdates();
+  // Verificar actualizaciones al iniciar (descarga en segundo plano si existe una nueva versión)
+  if (app.isPackaged) {
+    autoUpdater.checkForUpdatesAndNotify().catch((err) => {
+      console.log('Error al buscar actualizaciones:', err);
+    });
+  }
 
   app.on('activate', () => {
     if (BrowserWindow.getAllWindows().length === 0) {
